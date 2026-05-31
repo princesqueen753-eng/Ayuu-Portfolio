@@ -1,0 +1,1610 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Siska Wahyu | Professional Portfolio</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+
+        <style>
+            :root {
+                --cyber-bg: linear-gradient(135deg, #0f172a 0%, #0b0f19 100%);
+                --panel-steel: #1e293b;
+                --border-metal: #334155;
+                --neon-amber: #f97316;
+                --amber-glow: 0 0 15px rgba(249, 115, 22, 0.4);
+                --text-main: #e2e8f0;
+                --text-muted: #64748b;
+                --neon-green: #22c55e;
+                --green-glow: 0 0 10px rgba(34, 197, 94, 0.3);
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                background: var(--cyber-bg);
+                color: var(--text-main);
+                font-family: "Plus Jakarta Sans", sans-serif;
+                padding: 20px;
+                display: flex;
+                justify-content: center;
+            }
+
+            /* Container Frame Utama Browser */
+            .scifi-browser {
+                width: 100%;
+                max-width: 1280px;
+                background: rgba(15, 23, 42, 0.9);
+                border: 2px solid var(--border-metal);
+                border-radius: 16px;
+                box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+                overflow: hidden;
+                backdrop-filter: blur(12px);
+            }
+
+            /* Navigation Bar Atas */
+            .nav-bar {
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                background: rgba(11, 15, 25, 0.95);
+                padding: 15px 30px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 2px solid var(--border-metal);
+                backdrop-filter: blur(10px);
+            }
+
+            .logo-area {
+                font-family: "Orbitron", sans-serif;
+                font-size: 16px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                color: #fff;
+            }
+
+            .logo-area span {
+                color: var(--neon-amber);
+                font-size: 11px;
+                border: 1px solid var(--neon-amber);
+                padding: 2px 6px;
+                border-radius: 4px;
+                margin-left: 10px;
+                box-shadow: var(--amber-glow);
+                text-shadow: var(--amber-glow);
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 20px;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                color: var(--text-muted);
+            }
+
+            .nav-links div {
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+            .nav-links div:hover {
+                color: var(--neon-amber);
+            }
+
+            /* GRID STRUKTUR AWAL: 3 KOLOM SEJAJAR */
+            .main-grid {
+                padding: 30px;
+                display: grid;
+                grid-template-columns: 1fr 1.1fr 1fr;
+                gap: 25px;
+                align-items: start;
+            }
+
+            /* KOLOM 1: PROFILE POLAROID */
+            .left-panel {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .polaroid-stack {
+                position: relative;
+                background: #f8fafc;
+                padding: 15px 15px 25px 15px;
+                border-radius: 2px;
+                box-shadow: -8px 12px 25px rgba(0, 0, 0, 0.6);
+                transform: rotate(-2.5deg);
+                transition: transform 0.3s;
+            }
+
+            .polaroid-stack:hover {
+                transform: rotate(0deg);
+            }
+
+            .polaroid-stack::before {
+                content: "";
+                position: absolute;
+                top: 5px;
+                left: 8px;
+                right: -10px;
+                bottom: -5px;
+                background: #e2e8f0;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                transform: rotate(4deg);
+                z-index: -1;
+            }
+
+            .polaroid-image {
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+                border: 1px solid #cbd5e1;
+            }
+
+            .polaroid-text-block {
+                margin-top: 15px;
+                text-align: left;
+            }
+
+            .polaroid-title {
+                color: #0f172a;
+                font-family: "Orbitron", sans-serif;
+                font-weight: 700;
+                font-size: 14px;
+                line-height: 1.4;
+            }
+
+            .polaroid-sub {
+                color: var(--neon-amber);
+                font-family: "Share Tech Mono", monospace;
+                font-size: 11px;
+                font-weight: 700;
+                margin-top: 2px;
+            }
+
+            .polaroid-desc {
+                color: #334155;
+                font-size: 12px;
+                line-height: 1.5;
+                margin-top: 10px;
+                font-weight: 500;
+            }
+
+            .social-dock-terminal {
+                display: flex;
+                justify-content: space-between;
+                background: rgba(30, 41, 59, 0.7);
+                padding: 10px 14px;
+                border-radius: 8px;
+                border: 1px solid var(--border-metal);
+            }
+
+            .social-box {
+                width: 35px;
+                height: 35px;
+                background: #0f172a;
+                border: 1px solid var(--border-metal);
+                border-radius: 6px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: var(--neon-amber);
+                font-size: 15px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+
+            .social-box:hover {
+                color: #fff;
+                background: var(--neon-amber);
+                transform: translateY(-4px);
+                box-shadow: var(--amber-glow);
+            }
+
+            /* KOLOM 2: PUSAT DATA HUD */
+            .center-panel {
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .hud-console-box {
+                background: rgba(20, 30, 50, 0.7);
+                border: 1px solid var(--border-metal);
+                border-left: 3px solid var(--neon-green);
+                border-radius: 6px;
+                padding: 15px;
+                box-shadow: var(--green-glow);
+            }
+
+            .console-header {
+                font-family: "Orbitron", sans-serif;
+                font-size: 11px;
+                color: var(--neon-green);
+                font-weight: 700;
+                letter-spacing: 1px;
+                margin-bottom: 12px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .tools-mini-grid {
+                display: flex;
+                gap: 15px;
+                background: rgba(10, 15, 30, 0.5);
+                padding: 10px;
+                border-radius: 4px;
+            }
+
+            .tool-icon-wrapper {
+                text-align: center;
+                flex: 1;
+            }
+
+            .tool-icon-wrapper i {
+                font-size: 18px;
+                color: #e2e8f0;
+                opacity: 0.8;
+            }
+
+            .tool-icon-wrapper span {
+                display: block;
+                font-family: "Share Tech Mono", monospace;
+                font-size: 9px;
+                color: var(--text-muted);
+                margin-top: 4px;
+            }
+
+            .log-activity-list {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                font-family: "Share Tech Mono", monospace;
+                font-size: 11px;
+            }
+
+            .log-item {
+                display: flex;
+                justify-content: space-between;
+                color: #cbd5e1;
+                border-bottom: 1px dashed rgba(51, 65, 85, 0.5);
+                padding-bottom: 4px;
+            }
+
+            .log-text::before {
+                content: "• ";
+                color: var(--neon-green);
+            }
+
+            .log-time {
+                color: var(--text-muted);
+            }
+
+            .timeline-container {
+                margin-top: 5px;
+            }
+
+            .timeline-nodes {
+                display: flex;
+                justify-content: space-between;
+                position: relative;
+                padding-top: 10px;
+            }
+
+            .timeline-nodes::before {
+                content: "";
+                position: absolute;
+                top: 18px;
+                left: 10px;
+                right: 10px;
+                height: 1px;
+                background: var(--border-metal);
+                z-index: 1;
+            }
+
+            .node {
+                position: relative;
+                z-index: 2;
+                text-align: center;
+                background: #0f172a;
+                padding: 0 4px;
+            }
+
+            .node-dot {
+                width: 16px;
+                height: 16px;
+                background: #1e293b;
+                border: 2px solid var(--neon-green);
+                border-radius: 50%;
+                margin: 0 auto 6px auto;
+                box-shadow: var(--green-glow);
+            }
+
+            .node.active .node-dot {
+                background: var(--neon-green);
+            }
+
+            .node-title {
+                font-size: 10px;
+                font-weight: 700;
+                color: #e2e8f0;
+            }
+
+            .node-date {
+                font-family: "Share Tech Mono", monospace;
+                font-size: 9px;
+                color: var(--text-muted);
+            }
+
+            /* KOLOM 3: AVATAR HUD & PEMINATAN */
+            .right-panel {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hud-top-meta {
+                font-family: "Share Tech Mono", monospace;
+                font-size: 11px;
+                color: var(--neon-amber);
+                text-align: right;
+                letter-spacing: 1px;
+                text-shadow: var(--amber-glow);
+                margin-bottom: -10px;
+            }
+
+            .hud-avatar-wrapper {
+                position: relative;
+                width: 100%;
+            }
+
+            .hud-avatar {
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+                border-radius: 8px;
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                display: block;
+            }
+
+            .hud-face-code-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                padding: 15px;
+                background: linear-gradient(
+                    to bottom,
+                    rgba(15, 23, 42, 0.1),
+                    rgba(15, 23, 42, 0.6)
+                );
+            }
+
+            .hud-floating-matrix-text {
+                font-family: "Share Tech Mono", monospace;
+                font-size: 11px;
+                color: rgba(249, 115, 22, 0.85);
+                text-shadow: 0 0 5px rgba(249, 115, 22, 0.4);
+                line-height: 1.3;
+            }
+
+            .circuit-overlay {
+                position: absolute;
+                top: -10px;
+                left: -10px;
+                right: -10px;
+                bottom: -10px;
+                width: calc(100% + 20px);
+                height: calc(100% + 20px);
+            }
+
+            .focus-hud-box {
+                background: rgba(30, 41, 59, 0.8);
+                border: 1px solid var(--border-metal);
+                border-top: 2px solid var(--neon-amber);
+                border-radius: 8px;
+                padding: 15px;
+            }
+
+            .focus-hud-title {
+                font-family: "Orbitron", sans-serif;
+                color: var(--neon-amber);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                margin-bottom: 12px;
+                text-shadow: var(--amber-glow);
+            }
+
+            .focus-hud-vertical-stack {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hud-card-row {
+                background: rgba(15, 23, 42, 0.6);
+                border: 1px solid rgba(255, 255, 255, 0.02);
+                border-radius: 6px;
+                padding: 10px 12px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .hud-card-row i {
+                font-size: 16px;
+                color: var(--neon-amber);
+                width: 20px;
+                text-align: center;
+            }
+
+            .hud-card-body {
+                flex: 1;
+            }
+
+            .hud-card-name-row {
+                display: flex;
+                justify-content: space-between;
+                font-size: 11px;
+                font-weight: 700;
+                margin-bottom: 4px;
+            }
+
+            .hud-progress-bar {
+                background: #0f172a;
+                height: 4px;
+                border-radius: 2px;
+                overflow: hidden;
+            }
+
+            .hud-progress-fill {
+                background: var(--neon-amber);
+                height: 100%;
+                box-shadow: var(--amber-glow);
+            }
+
+            .hud-mini-status {
+                font-family: "Share Tech Mono", monospace;
+                font-size: 9px;
+                color: var(--text-muted);
+            }
+
+            /* ---------------- ALL NEW SECTIONS STYLING (UNTUK SCROLL) ---------------- */
+            .content-section {
+                padding: 40px 30px;
+                margin: 0 30px 35px 30px;
+                background: rgba(20, 30, 50, 0.5);
+                border: 1px solid var(--border-metal);
+                border-radius: 12px;
+                box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+            }
+
+            .section-header {
+                font-family: "Orbitron", sans-serif;
+                font-size: 18px;
+                font-weight: 700;
+                color: var(--neon-amber);
+                text-shadow: var(--amber-glow);
+                border-bottom: 2px solid var(--border-metal);
+                padding-bottom: 12px;
+                margin-bottom: 25px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            /* 01. Section Profile / Bio Detail */
+            .bio-data-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .bio-system-card {
+                background: rgba(15, 23, 42, 0.8);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                padding: 20px;
+                border-radius: 8px;
+                font-family: "Share Tech Mono", monospace;
+                border-left: 3px solid var(--neon-green);
+            }
+
+            .bio-sys-label {
+                color: var(--text-muted);
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .bio-sys-value {
+                color: #fff;
+                font-size: 16px;
+                margin-top: 6px;
+                font-weight: bold;
+            }
+
+            /* 02. Section Pengalaman */
+            .experience-timeline {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .exp-row {
+                display: flex;
+                gap: 20px;
+                background: rgba(15, 23, 42, 0.6);
+                padding: 20px;
+                border-radius: 8px;
+                border: 1px solid rgba(255, 255, 255, 0.02);
+            }
+
+            .exp-time-node {
+                font-family: "Orbitron", sans-serif;
+                color: var(--neon-green);
+                font-size: 14px;
+                font-weight: 700;
+                min-width: 120px;
+            }
+
+            .exp-details h4 {
+                font-size: 16px;
+                color: #fff;
+                margin-bottom: 5px;
+            }
+
+            .exp-details p {
+                font-size: 13px;
+                color: #94a3b8;
+                line-height: 1.6;
+            }
+
+            /* 03. Section Pendidikan (Desain Terminal Log) */
+            .edu-terminal-box {
+                background: #090d16;
+                border: 1px solid var(--border-metal);
+                border-radius: 8px;
+                padding: 25px;
+                font-family: "Share Tech Mono", monospace;
+            }
+
+            .edu-line {
+                margin-bottom: 15px;
+                line-height: 1.6;
+            }
+
+            .edu-line .stamp {
+                color: var(--neon-amber);
+            }
+
+            .edu-line .school {
+                color: #fff;
+                font-weight: bold;
+            }
+
+            .edu-line .desc {
+                color: #94a3b8;
+                padding-left: 15px;
+                display: block;
+                font-size: 13px;
+            }
+
+            /* 04. Section Hobi (Sistem Grid Diperbarui Menjadi Auto-Fit) */
+            .hobby-flex-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 20px;
+            }
+
+            .hobby-cyber-card {
+                background: rgba(30, 41, 59, 0.4);
+                border: 1px solid var(--border-metal);
+                border-radius: 8px;
+                padding: 20px;
+                text-align: center;
+                transition: all 0.2s;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+            }
+
+            .hobby-cyber-card:hover {
+                border-color: var(--neon-amber);
+                box-shadow: var(--amber-glow);
+                transform: translateY(-3px);
+            }
+
+            .hobby-cyber-card i {
+                font-size: 32px;
+                color: var(--neon-amber);
+                margin-bottom: 15px;
+            }
+
+            .hobby-cyber-card h4 {
+                font-family: "Orbitron", sans-serif;
+                font-size: 14px;
+                color: #fff;
+                margin-bottom: 8px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .hobby-cyber-card p {
+                font-size: 12px;
+                color: #64748b;
+                line-height: 1.5;
+            }
+
+            .hobby-cyber-card p .highlight {
+                color: var(--neon-amber);
+                font-weight: bold;
+            }
+
+            /* Style Khusus Modul Menu Playlist */
+            .playlist-card {
+                align-items: stretch !important;
+                text-align: left !important;
+                gap: 12px;
+            }
+
+            .playlist-header {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+                padding-bottom: 10px;
+            }
+
+            .playlist-header i {
+                font-size: 24px !important;
+                margin-bottom: 0 !important;
+            }
+
+            .playlist-header h4 {
+                margin-bottom: 0 !important;
+            }
+
+            .playlist-status {
+                font-family: "Share Tech Mono", monospace;
+                font-size: 11px;
+                color: var(--neon-green);
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                background: rgba(34, 197, 94, 0.05);
+                padding: 4px 8px;
+                border-radius: 4px;
+                border: 1px solid rgba(34, 197, 94, 0.15);
+            }
+
+            .blink-dot {
+                width: 6px;
+                height: 6px;
+                background-color: var(--neon-green);
+                border-radius: 50%;
+                animation: sysBlink 1.6s infinite;
+                box-shadow: var(--green-glow);
+            }
+
+            @keyframes sysBlink {
+                0% {
+                    opacity: 0.3;
+                }
+
+                50% {
+                    opacity: 1;
+                }
+
+                100% {
+                    opacity: 0.3;
+                }
+            }
+
+            .tracklist {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                margin: 4px 0;
+            }
+
+            .track {
+                font-family: "Share Tech Mono", monospace;
+                font-size: 12px;
+                display: flex;
+                justify-content: space-between;
+                padding: 6px 8px;
+                background: rgba(15, 23, 42, 0.4);
+                border: 1px solid rgba(255, 255, 255, 0.02);
+                border-radius: 4px;
+                color: #94a3b8;
+            }
+
+            .track.active {
+                color: var(--neon-amber);
+                background: rgba(249, 115, 22, 0.08);
+                border: 1px solid rgba(249, 115, 22, 0.3);
+                box-shadow: inset 0 0 8px rgba(249, 115, 22, 0.05);
+            }
+
+            .track-state {
+                font-size: 10px;
+                opacity: 0.8;
+            }
+
+            .track.active .track-state {
+                font-weight: bold;
+                animation: pulseText 2s infinite;
+            }
+
+            @keyframes pulseText {
+                0% {
+                    opacity: 0.5;
+                }
+
+                50% {
+                    opacity: 1;
+                }
+
+                100% {
+                    opacity: 0.5;
+                }
+            }
+
+            .audio-controls {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding-top: 8px;
+                border-top: 1px dashed var(--border-metal);
+            }
+
+            .control-btn {
+                background: none;
+                border: none;
+                color: var(--text-muted);
+                cursor: pointer;
+                font-size: 12px;
+                transition:
+                    color 0.2s,
+                    transform 0.2s;
+            }
+
+            .control-btn:hover {
+                color: var(--neon-amber);
+                transform: scale(1.15);
+            }
+
+            .play-btn {
+                color: var(--neon-amber);
+                font-size: 14px;
+            }
+
+            .loop-status {
+                font-family: "Share Tech Mono", monospace;
+                font-size: 10px;
+                color: var(--text-muted);
+                margin-left: auto;
+                letter-spacing: 0.5px;
+            }
+
+            /* 05. SECTION KONTAK - PERBAIKAN TOTAL SYSTEM KOTAK SEDANG */
+            .contact-grid-system {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 20px;
+            }
+
+            .contact-cyber-box {
+                background: rgba(15, 23, 42, 0.7);
+                border: 2px solid var(--border-metal);
+                border-radius: 8px;
+                padding: 22px 15px;
+                text-align: center;
+                text-decoration: none;
+                color: var(--text-main);
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /* Efek Hover Khas Farada System Versi Sedang */
+            .contact-cyber-box:hover {
+                transform: translateY(-4px);
+                background: rgba(20, 30, 50, 0.9);
+            }
+
+            /* Variasi Warna Border Glow untuk masing-masing platform */
+            .box-geo {
+                border-color: #22c55e;
+            }
+
+            .box-geo:hover {
+                box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+            }
+
+            .box-geo i {
+                color: #22c55e;
+            }
+
+            .box-net {
+                border-color: #06b6d4;
+            }
+
+            .box-net:hover {
+                box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+            }
+
+            .box-net i {
+                color: #06b6d4;
+            }
+
+            .box-git {
+                border-color: #e2e8f0;
+            }
+
+            .box-git:hover {
+                box-shadow: 0 0 15px rgba(226, 232, 240, 0.3);
+            }
+
+            .box-git i {
+                color: #e2e8f0;
+            }
+
+            .box-link {
+                border-color: #0077b5;
+            }
+
+            .box-link:hover {
+                box-shadow: 0 0 15px rgba(0, 119, 181, 0.4);
+            }
+
+            .box-link i {
+                color: #0077b5;
+            }
+
+            .box-fb {
+                border-color: #1877f2;
+            }
+
+            .box-fb:hover {
+                box-shadow: 0 0 15px rgba(24, 119, 242, 0.4);
+            }
+
+            .box-fb i {
+                color: #1877f2;
+            }
+
+            .box-ig {
+                border-color: #e1306c;
+            }
+
+            .box-ig:hover {
+                box-shadow: 0 0 15px rgba(225, 48, 108, 0.4);
+            }
+
+            .box-ig i {
+                color: #e1306c;
+            }
+
+            .box-tk {
+                border-color: #ff0050;
+            }
+
+            .box-tk:hover {
+                box-shadow: 0 0 15px rgba(255, 0, 80, 0.4);
+            }
+
+            .box-tk i {
+                color: #ff0050;
+            }
+
+            .box-wa {
+                border-color: #25d366;
+            }
+
+            .box-wa:hover {
+                box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+            }
+
+            .box-wa i {
+                color: #25d366;
+            }
+
+            .box-mail {
+                border-color: #ea4335;
+            }
+
+            .box-mail:hover {
+                box-shadow: 0 0 15px rgba(234, 67, 53, 0.4);
+            }
+
+            .box-mail i {
+                color: #ea4335;
+            }
+
+            .contact-cyber-box i {
+                font-size: 28px;
+                margin-bottom: 12px;
+                transition: transform 0.3s;
+            }
+
+            .contact-cyber-box:hover i {
+                transform: scale(1.1);
+            }
+
+            .contact-cyber-title {
+                font-family: "Orbitron", sans-serif;
+                font-size: 13px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                margin-bottom: 6px;
+                text-transform: uppercase;
+            }
+
+            .contact-cyber-desc {
+                font-size: 11px;
+                color: var(--text-muted);
+                line-height: 1.4;
+                font-family: "Plus Jakarta Sans", sans-serif;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="scifi-browser">
+            <div class="nav-bar">
+                <div class="logo-area">Siska Wahyu <span>CORE_SYS</span></div>
+                <div class="nav-links">
+                    <div
+                        onclick="
+                            window.scrollTo({ top: 0, behavior: 'smooth' })
+                        "
+                        style="
+                            color: var(--neon-amber);
+                            text-shadow: var(--amber-glow);
+                        "
+                    >
+                        HOME
+                    </div>
+                    <div
+                        onclick="
+                            document
+                                .getElementById('sec-profile')
+                                .scrollIntoView({ behavior: 'smooth' })
+                        "
+                    >
+                        PROFILE
+                    </div>
+                    <div
+                        onclick="
+                            document
+                                .getElementById('sec-pengalaman')
+                                .scrollIntoView({ behavior: 'smooth' })
+                        "
+                    >
+                        PENGALAMAN
+                    </div>
+                    <div
+                        onclick="
+                            document
+                                .getElementById('sec-pendidikan')
+                                .scrollIntoView({ behavior: 'smooth' })
+                        "
+                    >
+                        PENDIDIKAN
+                    </div>
+                    <div
+                        onclick="
+                            document
+                                .getElementById('sec-hobi')
+                                .scrollIntoView({ behavior: 'smooth' })
+                        "
+                    >
+                        HOBI
+                    </div>
+                    <div
+                        onclick="
+                            document
+                                .getElementById('sec-kontak')
+                                .scrollIntoView({ behavior: 'smooth' })
+                        "
+                    >
+                        KONTAK
+                    </div>
+                </div>
+                <button
+                    class="logo-area"
+                    style="
+                        background: none;
+                        border: none;
+                        color: var(--neon-green);
+                        cursor: pointer;
+                    "
+                    onclick="
+                        document
+                            .getElementById('sec-kontak')
+                            .scrollIntoView({ behavior: 'smooth' })
+                    "
+                >
+                    ONLINE
+                    <i
+                        class="fa-solid fa-circle"
+                        style="
+                            font-size: 8px;
+                            margin-left: 5px;
+                            box-shadow: var(--green-glow);
+                        "
+                    ></i>
+                </button>
+            </div>
+
+            <div class="main-grid">
+                <div class="left-panel">
+                    <div class="polaroid-stack">
+                        <img
+                            src="gambar/foto-siska.jpg"
+                            alt="Siska Photo"
+                            class="polaroid-image"
+                        />
+                        <div class="polaroid-text-block">
+                            <div class="polaroid-title">
+                                Hallo, Perkenalkan Siska Wahyu
+                            </div>
+                            <div class="polaroid-sub">NIM 230170020</div>
+                            <div class="polaroid-desc">
+                                Mahasiswi Teknik Informatika Universitas
+                                Malikussaleh yang berfokus pada eksplorasi
+                                teknologi digital modern dan rekayasa antarmuka
+                                multimedia.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-dock-terminal">
+                        <div class="social-box">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <div class="social-box">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </div>
+                        <div class="social-box">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </div>
+                        <div class="social-box">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div class="social-box">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="social-box">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="center-panel">
+                    <div class="hud-console-box">
+                        <div class="console-header">
+                            <i class="fa-solid fa-layer-group"></i> //
+                            SYS_ENV_TOOLS
+                        </div>
+                        <div class="tools-mini-grid">
+                            <div class="tool-icon-wrapper">
+                                <i
+                                    class="fa-brands fa-laravel"
+                                    style="color: #ff2d20"
+                                ></i>
+                                <span>Laravel</span>
+                            </div>
+                            <div class="tool-icon-wrapper">
+                                <i
+                                    class="fa-brands fa-php"
+                                    style="color: #777bb4"
+                                ></i>
+                                <span>PHP 8.x</span>
+                            </div>
+                            <div class="tool-icon-wrapper">
+                                <i
+                                    class="fa-solid fa-code"
+                                    style="color: #007acc"
+                                ></i>
+                                <span>VS Code</span>
+                            </div>
+                            <div class="tool-icon-wrapper">
+                                <i
+                                    class="fa-brands fa-chrome"
+                                    style="color: #4285f4"
+                                ></i>
+                                <span>Chrome_Dev</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hud-console-box">
+                        <div class="console-header">
+                            <i class="fa-solid fa-terminal"></i> //
+                            REPO_ACTIVITY_LOG
+                        </div>
+                        <div class="log-activity-list">
+                            <div class="log-item">
+                                <span class="log-text"
+                                    >Fixed structural_3_column</span
+                                >
+                                <span class="log-time">Just now</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-text"
+                                    >Linked Malikussaleh_Core_System</span
+                                >
+                                <span class="log-time">2 hours ago</span>
+                            </div>
+                            <div class="log-item">
+                                <span class="log-text"
+                                    >Optimized portfolio_layout.css</span
+                                >
+                                <span class="log-time">5 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hud-console-box">
+                        <div class="console-header">
+                            <i class="fa-solid fa-chart-line"></i> //
+                            PROJECT_TIMELINE
+                        </div>
+                        <div class="timeline-container">
+                            <div class="timeline-nodes">
+                                <div class="node active">
+                                    <div class="node-dot"></div>
+                                    <div class="node-title">Struktur</div>
+                                    <div class="node-date">Done</div>
+                                </div>
+                                <div class="node active">
+                                    <div class="node-dot"></div>
+                                    <div class="node-title">HUD Mesh</div>
+                                    <div class="node-date">Active</div>
+                                </div>
+                                <div class="node">
+                                    <div class="node-dot"></div>
+                                    <div class="node-title">Database</div>
+                                    <div class="node-date">Next</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <div class="hud-top-meta">SYS_STATUS: SECURE_ACCESS</div>
+                    <div class="hud-avatar-wrapper">
+                        <img
+                            src="gambar/foto-siska.jpeg"
+                            alt="Cyber Profile"
+                            class="hud-avatar"
+                        />
+                        <div class="hud-face-code-overlay">
+                            <div class="hud-floating-matrix-text">
+                                <p>&lt;?php</p>
+                                <p>// Cyber Mesh Engine</p>
+                                <p>$user = 'Siska_Wahyu';</p>
+                                <p>$node = 'UNIMAL_DEV';</p>
+                                <br />
+                                <p>function sync_nodes() {</p>
+                                <p>&nbsp;&nbsp;clear_emptiness();</p>
+                                <p>}</p>
+                            </div>
+                        </div>
+                        <svg
+                            class="circuit-overlay"
+                            viewBox="0 0 440 440"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                d="M 30 60 L 30 30 L 80 30"
+                                stroke="#f97316"
+                                stroke-width="2"
+                                opacity="0.8"
+                            />
+                            <path
+                                d="M 350 40 L 400 40 L 400 90"
+                                stroke="#f97316"
+                                stroke-width="1.5"
+                                stroke-dasharray="4 4"
+                                opacity="0.6"
+                            />
+                            <circle cx="350" cy="40" r="3" fill="#f97316" />
+                        </svg>
+                    </div>
+
+                    <div class="focus-hud-box">
+                        <div class="focus-hud-title">
+                            // FOKUS & MINAT SAAT INI
+                        </div>
+                        <div class="focus-hud-vertical-stack">
+                            <div class="hud-card-row">
+                                <i class="fa-solid fa-laptop-code"></i>
+                                <div class="hud-card-body">
+                                    <div class="hud-card-name-row">
+                                        <span>Web Development</span
+                                        ><span class="hud-mini-status"
+                                            >85%</span
+                                        >
+                                    </div>
+                                    <div class="hud-progress-bar">
+                                        <div
+                                            class="hud-progress-fill"
+                                            style="width: 85%"
+                                        ></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hud-card-row">
+                                <i class="fa-solid fa-bezier-curve"></i>
+                                <div class="hud-card-body">
+                                    <div class="hud-card-name-row">
+                                        <span>Desain UI/UX</span
+                                        ><span class="hud-mini-status"
+                                            >78%</span
+                                        >
+                                    </div>
+                                    <div class="hud-progress-bar">
+                                        <div
+                                            class="hud-progress-fill"
+                                            style="width: 78%"
+                                        ></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hud-card-row">
+                                <i class="fa-solid fa-photo-film"></i>
+                                <div class="hud-card-body">
+                                    <div class="hud-card-name-row">
+                                        <span>Multimedia</span
+                                        ><span class="hud-mini-status"
+                                            >80%</span
+                                        >
+                                    </div>
+                                    <div class="hud-progress-bar">
+                                        <div
+                                            class="hud-progress-fill"
+                                            style="width: 80%"
+                                        ></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-profile" class="content-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-user-gear"></i> 01 //
+                    PROFILE_CORE_DATA
+                </div>
+                <div class="bio-data-grid">
+                    <div class="bio-system-card">
+                        <div class="bio-sys-label">SYSTEM_USER_NAME</div>
+                        <div class="bio-sys-value">Siska Wahyu</div>
+                    </div>
+                    <div class="bio-system-card">
+                        <div class="bio-sys-label">REGISTRATION_NIM</div>
+                        <div class="bio-sys-value">230170020</div>
+                    </div>
+                    <div class="bio-system-card">
+                        <div class="bio-sys-label">ACADEMIC_MAJOR</div>
+                        <div class="bio-sys-value">
+                            Teknik Informatika (Informatics Engineering)
+                        </div>
+                    </div>
+                    <div class="bio-system-card">
+                        <div class="bio-sys-label">HOST_UNIVERSITY</div>
+                        <div class="bio-sys-value">
+                            Universitas Malikussaleh
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-pengalaman" class="content-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-terminal"></i> 02 //
+                    REKORD_PENGALAMAN_PROYEK
+                </div>
+                <div class="experience-timeline">
+                    <div class="exp-row">
+                        <div class="exp-time-node">[ Q1_2024 ]</div>
+                        <div class="exp-details">
+                            <h4>Junior Web Developer - Project Base</h4>
+                            <p>
+                                Mengeksplorasi pembuatan aplikasi berbasis web,
+                                mengoptimalkan frontend menggunakan CSS
+                                Grid/Flexbox, dan mengintegrasikan basis data
+                                lokal ke dalam backend PHP di pembelajaran
+                                perkuliahan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="exp-row">
+                        <div class="exp-time-node">[ Q3_2024 ]</div>
+                        <div class="exp-details">
+                            <h4>UI/UX Interface Prototyping</h4>
+                            <p>
+                                Merancang kerangka wireframe interaktif serta
+                                merancang aset visual modern beresolusi tinggi
+                                guna mendukung kenyamanan interaksi pengguna
+                                digital di pembelajaran perkuliahan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-pendidikan" class="content-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-graduation-cap"></i> 03 //
+                    LOG_HISTORI_PENDIDIKAN
+                </div>
+                <div class="edu-terminal-box">
+                    <div class="edu-line">
+                        <span class="stamp">> [2011 - 2017] SYSTEM_LOAD:</span>
+                        <span class="school">SD Negeri 11 Tanah Luas</span>
+                        <span class="desc"
+                            >Mengembangkan kompetensi dasar membaca, menulis,
+                            berhitung, serta membangun interaksi sosial dan
+                            adaptasi lingkungan formal pertama.</span
+                        >
+                    </div>
+                    <div class="edu-line">
+                        <span class="stamp">> [2017 - 2020] SYSTEM_LOAD:</span>
+                        <span class="school"
+                            >SMP Negeri 1 Tanah Luas Blang Jruen</span
+                        >
+                        <span class="desc"
+                            >Memasuki fase transisi remaja dengan mendalami
+                            materi sains dasar, beradaptasi dengan lingkungan
+                            baru, dan mulai aktif berkolaborasi dalam kerja
+                            kelompok.</span
+                        >
+                    </div>
+                    <div class="edu-line">
+                        <span class="stamp">> [2020 - 2023] SYSTEM_LOAD:</span>
+                        <span class="school"
+                            >SMA Pesantren Sukma Almubakarah Kunyeet Mulee</span
+                        >
+                        <span class="desc"
+                            >Fokus pada sistem pendidikan terpadu pesantren,
+                            melatih kemandirian, mendalami kajian kitab dan
+                            nilai agama, serta menyeimbangkan kurikulum akademik
+                            umum.</span
+                        >
+                    </div>
+                    <div class="edu-line" style="margin-bottom: 0">
+                        <span class="stamp"
+                            >> [2023 - CURRENT] SYSTEM_LOAD:</span
+                        >
+                        <span class="school"
+                            >Universitas Malikussaleh (S1 Teknik
+                            Informatika)</span
+                        >
+                        <span class="desc"
+                            >Mengembangkan keahlian rekayasa perangkat lunak,
+                            algoritma, pemrograman berorientasi objek, manajemen
+                            basis data, serta arsitektur web modern.</span
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-hobi" class="content-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-gamepad"></i> 04 //
+                    AKTIVITAS_HOBI_SISTEM
+                </div>
+                <div class="hobby-flex-grid">
+                    <div class="hobby-cyber-card">
+                        <i class="fa-solid fa-photo-film"></i>
+                        <h4>Multimedia Editing</h4>
+                        <p>
+                            Mengolah transisi video, grading warna digital,
+                            serta memoles aset audio visual interaktif.
+                        </p>
+                    </div>
+                    <div class="hobby-cyber-card">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <h4>Exploring Tech Trends</h4>
+                        <p>
+                            Membaca dokumentasi framework baru, mencoba pustaka
+                            UI opensource, dan menguji kode program.
+                        </p>
+                    </div>
+                    <div class="hobby-cyber-card">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                        <h4>Logic Gaming</h4>
+                        <p>
+                            Melatih fokus taktis, strategi manajemen sumber
+                            daya, serta penyelesaian masalah lewat game
+                            simulasi.
+                        </p>
+                    </div>
+
+                    <div class="hobby-cyber-card">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h4>Wattpad Chronology</h4>
+                        <p>
+                            Menjelajahi narasi fiksi digital, menganalisis
+                            penokohan, dan mendalami alur cerita epik seperti
+                            <span class="highlight"
+                                >"SAMUEL dan Santri Pilihan Bunda"</span
+                            >.
+                        </p>
+                    </div>
+
+                    <div class="hobby-cyber-card playlist-card">
+                        <div class="playlist-header">
+                            <i class="fa-solid fa-headphones"></i>
+                            <h4>Playlist Sync</h4>
+                        </div>
+
+                        <div class="playlist-status">
+                            <div class="blink-dot"></div>
+                            [STATUS: ONLINE] Playing: Sesi Potret
+                        </div>
+
+                        <ul class="tracklist">
+                            <li class="track active">
+                                <span>01. Sesi Potret</span>
+                                <span class="track-state">NOW PLAYING</span>
+                            </li>
+                            <li class="track">
+                                <span>02. Kota Ini Tak Sama Tanpamu</span>
+                                <span class="track-state">READY</span>
+                            </li>
+                            <li class="track">
+                                <span>03. Anugerah Terindah</span>
+                                <span class="track-state">READY</span>
+                            </li>
+                        </ul>
+
+                        <div class="audio-controls">
+                            <button class="control-btn">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            <button class="control-btn play-btn">
+                                <i class="fa-solid fa-pause"></i>
+                            </button>
+                            <button class="control-btn">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                            <span class="loop-status">LOOP: ON</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-kontak" class="content-section">
+                <div class="section-header">
+                    <i class="fa-solid fa-envelope-open-text"></i> 05 //
+                    JALUR_HUBUNGAN_KONTAK
+                </div>
+                <div class="contact-grid-system">
+                    <div class="contact-cyber-box box-geo">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div class="contact-cyber-title">Geolocation Node</div>
+                        <div class="contact-cyber-desc">
+                            Lhokseumawe / Aceh, Indonesia
+                        </div>
+                    </div>
+
+                    <div class="contact-cyber-box box-net">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <div class="contact-cyber-title">Network Status</div>
+                        <div class="contact-cyber-desc">
+                            Ready for Collaboration // Secure Connection
+                        </div>
+                    </div>
+
+                    <a
+                        href="https://github.com"
+                        target="_blank"
+                        class="contact-cyber-box box-git"
+                    >
+                        <i class="fa-brands fa-github"></i>
+                        <div class="contact-cyber-title">Github</div>
+                        <div class="contact-cyber-desc">Kode & Repositori</div>
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/siska-wahyu-341b8a364?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                        target="_blank"
+                        class="contact-cyber-box box-link"
+                    >
+                        <i class="fa-brands fa-linkedin-in"></i>
+                        <div class="contact-cyber-title">Linkedin</div>
+                        <div class="contact-cyber-desc">
+                            Jaringan Profesional
+                        </div>
+                    </a>
+
+                    <a
+                        href="https://www.facebook.com/profile.php?id=100066047063047"
+                        target="_blank"
+                        class="contact-cyber-box box-fb"
+                    >
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <div class="contact-cyber-title">Facebook</div>
+                        <div class="contact-cyber-desc">Komunitas & Update</div>
+                    </a>
+
+                    <a
+                        href="https://www.instagram.com/siskaawahyunii_?igsh=MW9seXdlOHZvbHM0aQ=="
+                        target="_blank"
+                        class="contact-cyber-box box-ig"
+                    >
+                        <i class="fa-brands fa-instagram"></i>
+                        <div class="contact-cyber-title">Instagram</div>
+                        <div class="contact-cyber-desc">Portofolio Visual</div>
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@siskawahyu447?_r=1&_t=ZS-96nUlZAFber"
+                        target="_blank"
+                        class="contact-cyber-box box-tk"
+                    >
+                        <i class="fa-brands fa-tiktok"></i>
+                        <div class="contact-cyber-title">TikTok</div>
+                        <div class="contact-cyber-desc">Konten Kreatif</div>
+                    </a>
+
+                    <a
+                        href="https://api.whatsapp.com/send?phone=6283170688260"
+                        target="_blank"
+                        class="contact-cyber-box box-wa"
+                    >
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <div class="contact-cyber-title">WhatsApp</div>
+                        <div class="contact-cyber-desc">+62 831-7068-8260</div>
+                    </a>
+
+                    <a
+                        href="mailto:siska.230170020.mhs@unimal.ac.id"
+                        class="contact-cyber-box box-mail"
+                    >
+                        <i class="fa-solid fa-envelope"></i>
+                        <div class="contact-cyber-title">Email</div>
+                        <div class="contact-cyber-desc">
+                            siska.230170020.mhs@unimal.ac.id
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
